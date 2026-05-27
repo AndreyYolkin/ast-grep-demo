@@ -1,0 +1,20 @@
+id: vbtn-flat-to-variant
+message: '`flat` prop on v-btn was replaced with variant="text" in Vuetify v3'
+severity: warning
+language: html
+
+rule:
+  # We're looking for an attribute node...
+  kind: attribute
+  # ...whose name is exactly "flat"...
+  regex: '^flat$'
+  # ...that lives inside a v-btn start tag.
+  # This is how we tell flat-on-v-btn apart from flat-on-v-chip,
+  # comments mentioning "flat", and CSS classes named "flat".
+  inside:
+    kind: start_tag
+    has:
+      kind: tag_name
+      regex: '^v-btn$'
+
+fix: 'variant="text"'

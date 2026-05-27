@@ -1,0 +1,10 @@
+ruleDirs:
+  - rules
+
+# Parse .vue files as plain HTML. This is enough for matching template-block
+# attributes like v-btn[flat]. Won't parse <script> as JS — that's fine for
+# this demo, which is about template-block migrations.
+languageGlobs:
+  html:
+    - '*.vue'
+    - '**/*.vue'

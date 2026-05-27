@@ -1,0 +1,17 @@
+{
+  "name": "demo-repo",
+  "version": "1.0.0",
+  "description": "A minimal demo repository for the **\"Codemods: Talking to Code in Its Own Language\"** talk.",
+  "main": "index.js",
+  "scripts": {
+    "check": "ast-grep scan",
+    "run": "ast-grep scan --update-all"
+  },
+  "devDependencies": {
+    "@ast-grep/cli": "^0.43.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
