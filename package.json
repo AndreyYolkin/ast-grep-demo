@@ -5,10 +5,16 @@
   "main": "index.js",
   "scripts": {
     "check": "ast-grep scan",
-    "run": "ast-grep scan --update-all"
+    "run": "ast-grep scan --update-all",
+    "check:eslint": "eslint .",
+    "run:eslint": "eslint . --fix"
   },
   "devDependencies": {
-    "@ast-grep/cli": "^0.43.0"
+    "@ast-grep/cli": "^0.43.0",
+    "@typescript-eslint/parser": "^8.60.0",
+    "eslint": "^10.4.0",
+    "typescript": "^5.9.0",
+    "vue-eslint-parser": "^10.4.0"
   },
   "keywords": [],
   "author": "",

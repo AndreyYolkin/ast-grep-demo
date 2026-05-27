@@ -44,14 +44,48 @@ git diff
 - [`sgconfig.yml`](./sgconfig.yml) configures `ast-grep` to parse `.vue` files as HTML (enough to match template attributes).
 - The rule lives in [`rules/vbtn-flat-to-variant.yml`](./rules/vbtn-flat-to-variant.yml): it matches an `attribute` named `flat` only when it is inside a `<v-btn ...>` start tag, and replaces it with `variant="text"`.
 
+## The same codemod with ESLint
+
+The repo also ships the **identical** migration as an ESLint autofix rule, so you
+can compare the two tools producing the same diff.
+
+Preview matches (no files modified):
+
+```bash
+npm run check:eslint
+```
+
+Apply the codemod:
+
+```bash
+npm run run:eslint
+```
+
+How the ESLint version works:
+
+- [`eslint.config.js`](./eslint.config.js) (flat config) parses `.vue` files with
+  [`vue-eslint-parser`](https://github.com/vuejs/vue-eslint-parser), delegating
+  `<script lang="ts">` to `@typescript-eslint/parser`.
+- The rule lives in [`eslint-rules/vbtn-flat-to-variant.js`](./eslint-rules/vbtn-flat-to-variant.js).
+  Instead of an HTML attribute regex, it walks the template AST
+  (`VAttribute` → `VStartTag` → `VElement`) and reports a fixable `flat` attribute
+  only when its element's `rawName` is `v-btn`. `eslint --fix` rewrites each to
+  `variant="text"`.
+
+Both approaches change the same 8 `v-btn flat` props and leave comments, the
+`is-flat` / `flat-list` CSS classes, and `<v-chip flat>` untouched.
+
 ## Repository layout
 
 ```
 .
 ├── README.md
 ├── sgconfig.yml
+├── eslint.config.js
 ├── rules/
 │   └── vbtn-flat-to-variant.yml
+├── eslint-rules/
+│   └── vbtn-flat-to-variant.js
 └── src/
     └── components/
         ├── UserProfile.vue
